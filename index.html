@@ -408,8 +408,10 @@ footer{margin-top:clamp(56px,8vw,104px);padding-block:26px;border-top:1px solid 
 #cv h3{font-size:19px;margin:30px 0 4px}#cv li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 20px;padding-block:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
 #cv small:empty{display:none}#cv li>span:first-child{color:var(--soft);font-size:15px}#cv small{display:block;font-size:15px;color:var(--soft)}#cv .note{font-size:15px;color:var(--soft);margin:12px clamp(16px,4vw,40px) 0}
 @media(max-width:560px){#cv li{grid-template-columns:minmax(0,1fr)}}
+.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px clamp(16px,4vw,40px) 4px}.dls a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--sand);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}.dls a:hover{border-color:var(--link);transform:translateY(-2px)}.dls b{display:block;font-weight:600;font-size:17px;color:var(--link);text-decoration:underline;text-underline-offset:3px}.dls span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}@media(max-width:560px){.dls{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.dls a{transition:none}.dls a:hover{transform:none}}
 </style>
-<dialog id="cv" aria-labelledby="cvh"><div class="top"><h2 id="cvh">Curriculum vitae</h2><a class="btn main" id="pdf" href="Sakib_Hossain_CV.pdf" download="">Download PDF</a><button class="btn ghost" type="button" id="cvx">Close</button></div>
+<dialog id="cv" aria-labelledby="cvh"><div class="top"><h2 id="cvh">Curriculum vitae</h2><button class="btn ghost" type="button" id="cvx">Close</button></div>
+<div class="dls"><a id="pdf" href="Sakib_Hossain_Academic_CV.pdf" download=""><b>Download academic CV (PDF)</b><span>For universities, supervisors and research posts</span></a><a id="pdf2" href="Sakib_Hossain_Job_CV.pdf" download=""><b>Download job CV (PDF)</b><span>For employers, NGOs and field positions</span></a></div>
 
 <div class="in">
 <h3>Education</h3><ul><li><span>Result February 2024</span><span class="what"><span>BSc (Hons) in Forestry</span><small>Institute of Forestry and Environmental Sciences, University of Chittagong</small></span></li>
@@ -471,7 +473,7 @@ function route(moved){
 }
 addEventListener('hashchange',route);watch();
 // CV
-const cv=$('#cv'),pdf=$('#pdf');
+const cv=$('#cv'),pdfs=$$('.dls a');
 $('#cvx').onclick=()=>cv.close();cv.addEventListener('click',e=>e.target===cv&&cv.close());
 // gallery and viewer
 const box=$('#box'),big=$('#big');let at=0,from,set=$('#photos');
